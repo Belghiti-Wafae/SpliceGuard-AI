@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+
+# Environnements
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Données et résultats volumineux
+data/
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.png
+
+# Modèles entraînés
+models/*.pth
+models/*.pt
+models/*.onnx
+
+# Résultats temporaires
+results/
+outputs/
+logs/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
