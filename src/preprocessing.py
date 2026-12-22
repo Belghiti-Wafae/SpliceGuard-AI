@@ -58,21 +58,37 @@ def resolve_path(path, root: Path = PROJECT_ROOT) -> Path:
 
 
 # --------------------------------------------------------------------------- lecture
+def _check_file(p: Path, kind: str):
+    if not p.exists():
+        raise FileNotFoundError(f"{kind} introuvable : {p}")
+    if p.stat().st_size == 0:
+        raise ValueError(f"{kind} vide (0 octet) : {p}")
+
+
 def read_rgb(path) -> np.ndarray:
     p = resolve_path(path)
+    _check_file(p, "Image")
     image = cv2.imread(str(p), _IMREAD_COLOR)
-    if image is None:
-        raise ValueError(f"Image illisible : {p}")
-    return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    if image is not None:
+        return cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    try:  # repli PIL : certains fichiers refusés par OpenCV sont lisibles par PIL
+        with Image.open(p) as im:
+            return np.asarray(im.convert("RGB")).copy()
+    except Exception as e:
+        raise ValueError(f"Image illisible (OpenCV et PIL) : {p} ({e})")
 
 
 def read_mask(path) -> np.ndarray:
     p = resolve_path(path)
+    _check_file(p, "Masque")
     mask = cv2.imread(str(p), _IMREAD_GRAY)
-    if mask is None:
-        raise ValueError(f"Masque illisible : {p}")
-    return mask
-
+    if mask is not None:
+        return mask
+    try:
+        with Image.open(p) as im:
+            return np.asarray(im.convert("L")).copy()
+    except Exception as e:
+        raise ValueError(f"Masque illisible (OpenCV et PIL) : {p} ({e})")
 
 def mask_alignment_status(image_hw, mask_hw) -> str:
     """'ok' | 'resize' (même forme à quelques pixels près) | 'transposed' | 'incompatible'."""
