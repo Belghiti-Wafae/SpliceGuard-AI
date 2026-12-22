@@ -1,0 +1,15 @@
+torch>=2.0
+torchvision>=0.15
+opencv-python
+pillow
+numpy
+pandas>=2.0
+matplotlib
+seaborn
+scikit-learn>=1.0   # StratifiedGroupKFold
+tqdm
+jupyter
+ipykernel
+streamlit
+grad-cam
+pytest

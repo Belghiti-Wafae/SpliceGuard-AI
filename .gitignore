@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Environnements
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Données (non versionnées) et images
+data/
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.png
+
+# Modèles entraînés et checkpoints
+models/*.pth
+models/*.pt
+models/*.onnx
+
+# Résultats : on versionne seulement les petits CSV / JSON (splits, métriques, seuils)
+results/*
+!results/*.csv
+!results/*.json
+
+outputs/
+logs/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
